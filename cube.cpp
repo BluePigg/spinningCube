@@ -20,20 +20,31 @@ double A = 0;
 double B = 0;
 double C = 0;
 
+double A_cs[2] = {0., 0.};
+double B_cs[2] = {0., 0.};
+double C_cs[2] = {0., 0.};
+
+double form1 = 0.;
+double form2 = 0.;
+double form3 = 0.;
+
+double form4 = 0.;
+double form5 = 0.;
+double form6 = 0.;
+
+double form7 = 0.;
+double form8 = 0.;
+
 double cacX(double i, double j, double k) {
-  return i * cos(A) * cos(B) + j * cos(A) * sin(B) * sin(C) -
-         j * sin(A) * cos(C) + k * cos(A) * sin(B) * cos(C) +
-         k * sin(A) * sin(C);
+  return i * form1 + j * form2 + k * form3;
 }
 
 double cacY(double i, double j, double k) {
-  return i * sin(A) * cos(B) + j * sin(A) * sin(B) * sin(C) +
-         j * cos(A) * cos(C) + k * sin(A) * sin(B) * cos(C) -
-         k * cos(A) * sin(C);
+  return i * form4 + j * form5 + k * form6;
 }
 
 double cacZ(double i, double j, double k) {
-  return -i * sin(B) + j * cos(B) * sin(C) + k * cos(B) * cos(C);
+  return -i * sin(B) + j * form7 + k * form8;
 }
 
 void caculateForPoint(double i, double j, double k, char chr) {
@@ -56,6 +67,24 @@ int main() {
   while (1) {
     printf("\033[?25l\033[H");
     fflush(stdout);
+
+    A_cs[0] = cos(A);
+    A_cs[1] = sin(A);
+    B_cs[0] = cos(B);
+    B_cs[1] = sin(B);
+    C_cs[0] = cos(C);
+    C_cs[1] = sin(C);
+
+    form1 = A_cs[0] * B_cs[0];
+    form2 = A_cs[0] * B_cs[1] * C_cs[1] - A_cs[1] * C_cs[0];
+    form3 = A_cs[0] * B_cs[1] * C_cs[0] + A_cs[1] * C_cs[1];
+
+    form4 = A_cs[1] * B_cs[0];
+    form5 = A_cs[1] * B_cs[1] * C_cs[1] + A_cs[0] * C_cs[0];
+    form6 = A_cs[1] * B_cs[1] * C_cs[0] - A_cs[0] * C_cs[1];
+
+    form7 = B_cs[0] * C_cs[1];
+    form8 = B_cs[0] * C_cs[0];
 
     memset(buffer, ' ', width * height);
     for (int i = 0; i < sizeof(zBuffer) / sizeof(zBuffer[0]); i++)
